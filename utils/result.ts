@@ -105,7 +105,7 @@ export const err: {
  */
 export const tryCatch = <F extends () => unknown | void, E extends Error = Error>(
   expression: F,
-  errorTransformer: (e: Error) => E = (e) => e as E
+  errorTransformer: (e: Error) => E = (e) => e as E,
 ): ReturnType<F> extends void
   ? Result<undefined, E>
   : ReturnType<F> extends Promise<void>
